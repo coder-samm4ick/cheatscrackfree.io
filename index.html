@@ -1,0 +1,192 @@
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight, Download, Shield, Zap, Layers, Sparkles, TrendingUp } from "lucide-react";
+import PageLayout from "@/components/PageLayout";
+import SEOHead from "@/components/SEOHead";
+import JsonLd from "@/components/JsonLd";
+import FileCard from "@/components/FileCard";
+import { getFiles } from "@/lib/storage";
+import { formatNumber } from "@/lib/utils";
+
+const features = [
+  {
+    icon: Zap,
+    title: "Мгновенные загрузки",
+    desc: "Файлы доступны для скачивания сразу после публикации через админ-панель.",
+  },
+  {
+    icon: Shield,
+    title: "Безопасность",
+    desc: "Каждый релиз проходит проверку версий и контроль целостности данных.",
+  },
+  {
+    icon: Layers,
+    title: "Версионирование",
+    desc: "Автоматическое отображение актуальной версии прямо на карточке файла.",
+  },
+];
+
+const stats = [
+  { value: "50+", label: "Релизов" },
+  { value: "10K+", label: "Загрузок" },
+  { value: "99.9%", label: "Аптайм" },
+];
+
+export default function Home() {
+  const latestFiles = getFiles().slice(0, 3);
+  const totalDownloads = getFiles().reduce((sum, f) => sum + f.downloadCount, 0);
+
+  return (
+    <PageLayout>
+      <SEOHead
+        title="NedoHub — Загрузки и версии ПО"
+        description="Современная платформа загрузок программного обеспечения с автоматическим отображением версий, админ-панелью и адаптивным дизайном."
+        keywords="загрузки, софт, программы, версии, changelog, nedohub"
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "NedoHub",
+          url: "https://nedohub.ru",
+          description: "Современная платформа загрузок ПО с автоматическим отображением версий.",
+          potentialAction: {
+            "@type": "SearchAction",
+            target: "https://nedohub.ru/downloads?q={search_term_string}",
+            "query-input": "required name=search_term_string",
+          },
+        }}
+      />
+
+      {/* Hero */}
+      <section className="relative grid-bg overflow-hidden px-5 pt-16 pb-24 sm:pt-24 sm:pb-32">
+        {/* Morphing shapes */}
+        <div className="morph-shape" style={{ width: "300px", height: "300px", top: "10%", left: "15%" }} />
+        <div className="morph-shape" style={{ width: "200px", height: "200px", bottom: "15%", right: "10%" }} />
+
+        <div className="glow animate-pulse-glow left-1/2 top-0 h-[500px] w-[500px] -translate-x-1/2" />
+
+        <div className="relative z-10 mx-auto max-w-5xl text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#477f0b]/30 bg-[#477f0b]/10 px-4 py-1.5 text-sm font-medium text-[#69b715]"
+          >
+            <Sparkles className="h-4 w-4" />
+            <span>Платформа загрузок нового поколения</span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="title-gradient mb-6"
+          >
+            Все версии ПО в одном месте
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-[#a0a0a0]"
+          >
+            NedoHub объединяет загрузки, историю изменений и управление релизами в стильном интерфейсе с тёмной темой.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="flex flex-col items-center justify-center gap-4 sm:flex-row"
+          >
+            <Link to="/downloads" className="btn-primary btn-shimmer min-w-[180px]">
+              <Download className="h-4 w-4" />
+              Перейти к загрузкам
+            </Link>
+            <Link to="/changelog" className="btn-secondary min-w-[180px]">
+              Список изменений
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="mt-16 flex flex-wrap items-center justify-center gap-8 sm:gap-16"
+          >
+            {stats.map((s) => (
+              <div key={s.label} className="text-center">
+                <div className="text-3xl font-extrabold text-white sm:text-4xl">{s.value}</div>
+                <div className="mt-1 text-sm text-[#555]">{s.label}</div>
+              </div>
+            ))}
+            <div className="text-center">
+              <div className="text-3xl font-extrabold text-[#69b715] sm:text-4xl">{formatNumber(totalDownloads)}</div>
+              <div className="mt-1 text-sm text-[#555]">Всего загрузок</div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="px-5 py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-12 text-center">
+            <h2 className="mb-3 text-3xl font-bold text-white sm:text-4xl">Почему NedoHub?</h2>
+            <p className="mx-auto max-w-xl text-[#a0a0a0]">Всё необходимое для публикации и загрузки программ в одном сервисе.</p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((f, i) => (
+              <motion.div
+                key={f.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="card-base border-gradient border-gradient-thin card-3d p-6"
+              >
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[#477f0b]/10 text-[#69b715]">
+                  <f.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mb-2 text-lg font-semibold text-white">{f.title}</h3>
+                <p className="text-sm leading-relaxed text-[#a0a0a0]">{f.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Latest downloads */}
+      <section className="px-5 py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="mb-3 text-3xl font-bold text-white sm:text-4xl">Последние релизы</h2>
+              <p className="max-w-xl text-[#a0a0a0]">Актуальные версии программ с автоматическим отображением данных.</p>
+            </div>
+            <Link to="/downloads" className="btn-secondary">
+              Все загрузки
+              <TrendingUp className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {latestFiles.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {latestFiles.map((file, i) => (
+                <FileCard key={file.id} file={file} index={i} />
+              ))}
+            </div>
+          ) : (
+            <div className="card-base border-gradient p-10 text-center text-[#555]">
+              Пока нет опубликованных файлов. Зайдите в админ-панель, чтобы добавить первый релиз.
+            </div>
+          )}
+        </div>
+      </section>
+    </PageLayout>
+  );
+}
